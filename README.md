@@ -36,6 +36,17 @@ browser (phone/laptop)
   Pi 5 + AI HAT+ 2 + USB NVMe, in a printed case
 ```
 
+## Tools
+
+- `tools/packinstall.py` — verify a signed pack, install it, activate it, roll back. It delegates
+  manifest/signature/artifact checks to the installed `ktemata-packs` tools.
+
+```bash
+python3 tools/packinstall.py verify bundle/ --trusted-keys /etc/ktemata/trusted-keys
+python3 tools/packinstall.py install bundle/ --trusted-keys /etc/ktemata/trusted-keys
+python3 tools/packinstall.py status
+```
+
 ## Documents
 
 - [`docs/SPEC.md`](docs/SPEC.md) — hardware, enclosure, power, thermal, I/O, acceptance tests.

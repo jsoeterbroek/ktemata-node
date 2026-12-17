@@ -42,10 +42,24 @@ new pack is active and the next update succeeds.
 
 ## Signing
 
-The release key is offline and Ed25519; the node ships trusted public keys and records the key id.
-Until signing is implemented, treat the transport as trusted LAN/USB and say so in the admin.
-An unsigned bundle must not be labelled verified.
+Packs are signed with an offline Ed25519 key and a detached `manifest.json.sig` over canonical JSON.
+The node ships public keys in `/etc/ktemata/trusted-keys/<key_id>.pem`; it records the key id, verifies
+the signature and every artifact hash before copying anything. A missing/unknown key or a modified
+manifest is refused. `ktemata-packs/tools/packsign.py` creates and verifies keys.
 
+The client runs:
+
+```bash
+packinstall.py verify  bundle/ --trusted-keys /etc/ktemata/trusted-keys
+packinstall.py install bundle/ --trusted-keys /etc/ktemata/trusted-keys
+packinstall.py rollback
+packinstall.py status
+```
+
+`--pack-tools` points at the installed `ktemata-packs` tools (default
+`/usr/local/lib/ktemata-packs`). `--no-restart` is for tests; `--dry-run` prints the plan.
+
+## Customer content
 ## Customer content
 
 Customer documents go into a separate `custom` pack, never mixed into a released domain pack. They
